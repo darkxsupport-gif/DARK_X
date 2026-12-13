@@ -9084,6 +9084,32 @@
   </script>
   <script id="darkx-bypass-auth">
   (function () {
+    function startGlobeSafely() {
+      try {
+        var globe = document.getElementById('bgGlobeContainer');
+        if (globe) {
+          globe.style.display = 'block';
+          globe.style.visibility = 'visible';
+          globe.style.opacity = '1';
+          globe.style.pointerEvents = 'none';
+          globe.style.zIndex = '1';
+        }
+        var rain = document.getElementById('rainCanvas');
+        if (rain) rain.style.pointerEvents = 'none';
+
+        var layout = document.getElementById('mainOperationsLayout');
+        if (layout) {
+          layout.style.display = 'block';
+          layout.style.position = 'relative';
+          layout.style.zIndex = '20';
+          layout.style.pointerEvents = 'auto';
+        }
+
+        if (typeof initBackgroundGlobe === 'function') initBackgroundGlobe();
+        if (typeof drawMasterRadar === 'function') drawMasterRadar();
+      } catch (e) {}
+    }
+
     function bypassLoginScreen() {
       try {
         localStorage.setItem('darkx_saved_session_user', 'OP // DARK_X');
@@ -9094,18 +9120,18 @@
           if (el) el.remove();
         });
 
+        var banner = document.getElementById('welcomeUserBanner');
+        if (banner) banner.innerText = 'OP // DARK_X';
+
         if (typeof enterDarkXOperations === 'function') {
-          enterDarkXOperations('OP // DARK_X', true);
-        } else {
-          var layout = document.getElementById('mainOperationsLayout');
-          var globe = document.getElementById('bgGlobeContainer');
-          if (layout) layout.style.display = 'block';
-          if (globe) globe.style.display = 'block';
+          try { enterDarkXOperations('OP // DARK_X', true); } catch (err) {}
         }
+
+        startGlobeSafely();
+        setTimeout(startGlobeSafely, 500);
       } catch (e) {}
     }
 
-    // ترك خانة التوكن و Chat ID فاضية ليملأها المستخدم بنفسه (إلا إذا سبق وحفظهم هو)
     if (typeof window.openAntiTheftModal === 'function') {
       var origOpenAntiTheft = window.openAntiTheftModal;
       window.openAntiTheftModal = function () {
@@ -9117,7 +9143,6 @@
       };
     }
 
-    // إجبار المستخدم على إدخال التوكن و Chat ID عند التفعيل
     if (typeof window.activateAntiTheftSystem === 'function') {
       var origActivateAntiTheft = window.activateAntiTheftSystem;
       window.activateAntiTheftSystem = function () {
@@ -9142,6 +9167,7 @@
     } else {
       bypassLoginScreen();
     }
+    window.addEventListener('load', startGlobeSafely);
   })();
 </script>
 </body>
