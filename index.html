@@ -1698,7 +1698,30 @@
       </div>
     </div>
   </div>
-  <!-- ========================================================
+  <script id="darkx-auth-stubs">
+  (function () {
+    var box = document.createElement('div');
+    box.id = 'darkxDummyAuthBox';
+    box.style.display = 'none';
+    var cv = document.createElement('canvas');
+    cv.id = 'matrixCanvas';
+    box.appendChild(cv);
+    [
+      'authScreenWrapper', 'authCockpit', 'tabLoginBtn', 'tabRegisterBtn',
+      'loginSection', 'registerSection', 'stepOtp', 'loginEmailInput',
+      'regFullNameInput', 'regEmailInput', 'btnLoginSendOtp', 'btnRegSendOtp',
+      'btnGoogleAuth', 'btnVerifyOtp', 'btnBackToAuth', 'authStatusMsg',
+      'otpStatusMsg', 'googleChooserModal', 'googleCustomEmailInput',
+      'btnSubmitGoogleCustom', 'btnCancelGoogle'
+    ].forEach(function (id) {
+      var d = document.createElement('div');
+      d.id = id;
+      box.appendChild(d);
+    });
+    document.body.appendChild(box);
+  })();
+</script>
+ <!-- ========================================================
        القسم البرمجي (3A): الدخول وEmailJS (بدون لحن)، الترجمة 100% لـ 6 لغات، والأمر الصوتي الأوروري المطوّر والمُحسّن لأندرويد كروم
        ======================================================== -->
   <script>
