@@ -566,104 +566,7 @@
       <div style="margin-top:4px; text-align:center; background:rgba(0,255,170,0.14); border:1px solid #00ffaa; border-radius:6px; padding:3px; color:#fff; font-weight:900;" id="handLiveActionReadout" data-i18n="hg_idle_readout">🖐️ حرك يدك أمام الكاميرا</div>
     </div>
   </div>
-
-  <!-- كانفاس شاشة تسجيل الدخول -->
-  <canvas id="matrixCanvas"></canvas>
-
-  <!-- القسم الأول: شاشة تسجيل الدخول النظيفة (بدون لحن) -->
-  <div id="authScreenWrapper">
-    <div class="command-cockpit" id="authCockpit">
-      <div class="cyber-core-box">
-        <div class="brand-wrap">
-          <div class="sovereign-emblem">DARK <span>X</span></div>
-          <span class="trademark-badge">®</span>
-        </div>
-      </div>
-
-      <div class="auth-tab-switch">
-        <button type="button" class="tab-btn active" id="tabLoginBtn" data-i18n="tab_login">تسجيل الدخول</button>
-        <button type="button" class="tab-btn" id="tabRegisterBtn" data-i18n="tab_reg">إنشاء حساب</button>
-      </div>
-
-      <div id="loginSection">
-        <div class="input-field-socket">
-          <i class="fa-solid fa-envelope input-icon"></i>
-          <input type="email" id="loginEmailInput" data-i18n-ph="ph_login_email" placeholder="أدخل البريد الإلكتروني..." autocomplete="off">
-        </div>
-        <button type="button" id="btnLoginSendOtp" class="heavy-crystal-btn btn-gold-beveled">
-          <i class="fa-solid fa-paper-plane"></i>
-          <span id="loginBtnTxt" data-i18n="send_otp">إرسال كود التحقق (OTP)</span>
-        </button>
-        <div class="tactical-engraved-sep"><span data-i18n="txt_or">أو</span></div>
-        <button type="button" id="btnGoogleAuth" class="btn-google-power">
-          <svg class="google-power-icon" viewBox="0 0 24 24">
-            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
-            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
-            <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 10.03 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
-            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
-          </svg>
-          <span data-i18n="google_login">تسجيل الدخول بحساب Google</span>
-        </button>
-      </div>
-
-      <div id="registerSection" class="hidden">
-        <div class="input-field-socket">
-          <i class="fa-solid fa-user-tag input-icon"></i>
-          <input type="text" id="regFullNameInput" data-i18n-ph="ph_reg_name" placeholder="الاسم الثلاثي حصراً (الاسم الأب الكنية)..." autocomplete="off">
-        </div>
-        <div class="input-field-socket">
-          <i class="fa-solid fa-envelope input-icon"></i>
-          <input type="email" id="regEmailInput" data-i18n-ph="ph_reg_email" placeholder="بريدك الإلكتروني المعتمد..." autocomplete="off">
-        </div>
-        <button type="button" id="btnRegSendOtp" class="heavy-crystal-btn btn-gold-beveled">
-          <i class="fa-solid fa-user-plus"></i>
-          <span id="regBtnTxt" data-i18n="send_reg_otp">إرسال رمز تأكيد الحساب</span>
-        </button>
-      </div>
-
-      <div id="stepOtp" class="hidden">
-        <div class="otp-cockpit-grid">
-          <input type="text" maxlength="1" class="otp-socket-field" inputmode="numeric">
-          <input type="text" maxlength="1" class="otp-socket-field" inputmode="numeric">
-          <input type="text" maxlength="1" class="otp-socket-field" inputmode="numeric">
-          <input type="text" maxlength="1" class="otp-socket-field" inputmode="numeric">
-          <input type="text" maxlength="1" class="otp-socket-field" inputmode="numeric">
-          <input type="text" maxlength="1" class="otp-socket-field" inputmode="numeric">
-        </div>
-        <div class="timer-console"><span data-i18n="otp_valid_lbl">صلاحية الرمز:</span> <span id="timerText">02:00</span></div>
-        <button type="button" id="btnVerifyOtp" class="heavy-crystal-btn btn-gold-beveled">
-          <i class="fa-solid fa-lock-open"></i>
-          <span data-i18n="verify_otp">تأكيد الرمز والدخول</span>
-        </button>
-        <div><button type="button" id="btnBackToAuth" class="btn-back" data-i18n="edit_info">تعديل البيانات المدخلة</button></div>
-      </div>
-
-      <footer class="cockpit-footer">
-        <p class="engineer-badge" data-i18n="dev_credit">تطوير المبرمج علي العلي - شركة DARK X</p>
-      </footer>
-    </div>
-  </div>
-
-  <!-- نافذة Google -->
-  <div id="googleChooserModal" class="google-modal-overlay hidden">
-    <div class="google-modal-card">
-      <div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:12px;">
-        <svg class="google-power-icon" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 10.03 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
-        <span style="font-size:0.9rem; font-weight:800; color:#fff;" data-i18n="g_modal_title">تسجيل الدخول باستخدام Google</span>
-      </div>
-      <p style="font-size:0.75rem; color:#94a3b8; margin-bottom:14px;" data-i18n="g_modal_sub">أدخل بريد حسابك في Google للمتابعة إلى DARK X®</p>
-      <div class="input-field-socket" style="margin-bottom:12px;">
-        <i class="fa-brands fa-google input-icon"></i>
-        <input type="email" id="googleCustomEmailInput" data-i18n-ph="ph_g_email" placeholder="أدخل بريد Gmail الخاص بك..." autocomplete="off" style="direction:ltr; text-align:left;">
-      </div>
-      <button type="button" id="btnSubmitGoogleCustom" class="heavy-crystal-btn btn-gold-beveled" style="padding:11px;">
-        <i class="fa-solid fa-right-to-bracket"></i> <span data-i18n="g_modal_cont">متابعة الدخول</span>
-      </button>
-      <button type="button" id="btnCancelGoogle" style="margin-top:14px; background:transparent; border:none; color:#64748b; font-size:0.78rem; cursor:pointer;" data-i18n="btn_cancel">إلغاء</button>
-    </div>
-  </div>
-
-  <!-- القسم الثاني: واجهة المنظومة الداخلية -->
+   <!-- القسم الثاني: واجهة المنظومة الداخلية -->
   <div id="bgGlobeContainer"></div>
   <canvas id="rainCanvas"></canvas>
 
@@ -9179,5 +9082,67 @@
     // بناء دليل الـ 63 ميزة المترجم فوراً عند اكتمال التحميل
     renderTranslatedAccordion(currentSystemLang || 'ar');
   </script>
+  <script id="darkx-bypass-auth">
+  (function () {
+    function bypassLoginScreen() {
+      try {
+        localStorage.setItem('darkx_saved_session_user', 'OP // DARK_X');
+        if (typeof isAuthScreenActive !== 'undefined') isAuthScreenActive = false;
+
+        ['authScreenWrapper', 'matrixCanvas', 'googleChooserModal'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.remove();
+        });
+
+        if (typeof enterDarkXOperations === 'function') {
+          enterDarkXOperations('OP // DARK_X', true);
+        } else {
+          var layout = document.getElementById('mainOperationsLayout');
+          var globe = document.getElementById('bgGlobeContainer');
+          if (layout) layout.style.display = 'block';
+          if (globe) globe.style.display = 'block';
+        }
+      } catch (e) {}
+    }
+
+    // ترك خانة التوكن و Chat ID فاضية ليملأها المستخدم بنفسه (إلا إذا سبق وحفظهم هو)
+    if (typeof window.openAntiTheftModal === 'function') {
+      var origOpenAntiTheft = window.openAntiTheftModal;
+      window.openAntiTheftModal = function () {
+        origOpenAntiTheft.apply(this, arguments);
+        var tkInp = document.getElementById('antiTheftBotToken');
+        var cidInp = document.getElementById('antiTheftChatId');
+        if (tkInp) tkInp.value = localStorage.getItem('darkx_at_token') || '';
+        if (cidInp) cidInp.value = localStorage.getItem('darkx_at_chat') || '';
+      };
+    }
+
+    // إجبار المستخدم على إدخال التوكن و Chat ID عند التفعيل
+    if (typeof window.activateAntiTheftSystem === 'function') {
+      var origActivateAntiTheft = window.activateAntiTheftSystem;
+      window.activateAntiTheftSystem = function () {
+        var tk = (document.getElementById('antiTheftBotToken')?.value || '').trim();
+        var cid = (document.getElementById('antiTheftChatId')?.value || '').trim();
+        if (!tk || !cid) {
+          alert('أدخل Bot Token و Chat ID الخاصين بك أولاً');
+          return;
+        }
+        return origActivateAntiTheft.apply(this, arguments);
+      };
+    }
+
+    window.logoutPersistentSession = function () {
+      if (confirm('إعادة تشغيل المنظومة؟')) {
+        window.location.reload();
+      }
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bypassLoginScreen);
+    } else {
+      bypassLoginScreen();
+    }
+  })();
+</script>
 </body>
 </html>
